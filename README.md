@@ -5,7 +5,7 @@ A modern, responsive login page built with React, TypeScript, and Tailwind CSS. 
 ## Features
 
 - **Modern UI Design**: Clean, professional login interface with gradient background
-- **Multiple Login Options**: 
+- **Multiple Login Options**:
   - Email/Password authentication
   - Google OAuth integration
   - GitHub OAuth integration
@@ -34,17 +34,20 @@ A modern, responsive login page built with React, TypeScript, and Tailwind CSS. 
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone <repository-url>
 cd react-login-app
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Start the development server:
+
 ```bash
 npm run dev
 ```
@@ -71,20 +74,23 @@ src/
 ## Login Options
 
 ### Email/Password Login
+
 - Email validation
 - Password field with show/hide toggle
 - Remember me checkbox
 - Forgot password link
 
 ### Social Login
+
 - Google OAuth integration
-- GitHub OAuth integration  
+- GitHub OAuth integration
 - Microsoft OAuth integration
 - Customizable social login buttons
 
 ## Customization
 
 ### Styling
+
 The application uses Tailwind CSS for styling. You can customize the appearance by:
 
 1. Modifying Tailwind classes in components
@@ -92,6 +98,7 @@ The application uses Tailwind CSS for styling. You can customize the appearance 
 3. Adding custom CSS in `src/index.css`
 
 ### Adding New Login Providers
+
 To add additional social login providers:
 
 1. Add the provider to the `loginMethod` type in `App.tsx`
@@ -99,6 +106,7 @@ To add additional social login providers:
 3. Add the provider's authentication logic in `handleSocialLogin`
 
 ### Environment Variables
+
 Create a `.env` file for environment-specific configurations:
 
 ```env

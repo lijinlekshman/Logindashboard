@@ -1,237 +1,236 @@
-import { useState } from 'react'
+import { useState } from "react";
+import { Routes, Route, Link, useNavigate } from "react-router-dom";
+import SignUp from "./SignUp";
+import Dashboard from "./Dashboard";
 
-function App() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [loginMethod, setLoginMethod] = useState<'email' | 'google' | 'github' | 'microsoft'>('email')
+function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
-  const handleEmailLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log('Email login:', { email, password })
-    // Add your login logic here
-  }
+  const handleEmailLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    // TODO: replace with real auth call
+    setTimeout(() => {
+      setIsLoading(false);
+      navigate("/dashboard");
+    }, 800);
+  };
 
-  const handleSocialLogin = (provider: 'google' | 'github' | 'microsoft') => {
-    console.log(`${provider} login clicked`)
-    // Add your social login logic here
-  }
+  const handleGoogleLogin = () => {
+    navigate("/dashboard");
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center">
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-            Welcome Back
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Sign in to your account
-          </p>
-        </div>
-
-        <div className="bg-white py-8 px-6 shadow-xl rounded-lg">
-          {/* Login Method Tabs */}
-          <div className="flex space-x-1 mb-6 bg-gray-100 p-1 rounded-lg">
-            <button
-              onClick={() => setLoginMethod('email')}
-              className={`flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors ${
-                loginMethod === 'email'
-                  ? 'bg-white text-indigo-600 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              Email
-            </button>
-            <button
-              onClick={() => setLoginMethod('google')}
-              className={`flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors ${
-                loginMethod === 'google'
-                  ? 'bg-white text-indigo-600 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              Google
-            </button>
-            <button
-              onClick={() => setLoginMethod('github')}
-              className={`flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors ${
-                loginMethod === 'github'
-                  ? 'bg-white text-indigo-600 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              GitHub
-            </button>
-            <button
-              onClick={() => setLoginMethod('microsoft')}
-              className={`flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors ${
-                loginMethod === 'microsoft'
-                  ? 'bg-white text-indigo-600 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              Microsoft
-            </button>
+    <div className="min-h-screen bg-light d-flex">
+      <div className="col-lg-6 col-md-12 d-flex align-items-center justify-content-center p-4 bg-white">
+        <div className="w-100" style={{ maxWidth: "400px" }}>
+          <div className="mb-5">
+            <div className="d-flex align-items-center mb-4">
+              <div
+                className="me-3 d-flex align-items-center justify-content-center"
+                style={{
+                  width: "40px",
+                  height: "40px",
+                  backgroundColor: "#8B5CF6",
+                  borderRadius: "8px",
+                }}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M12 2L2 7L12 12L22 7L12 2Z"
+                    stroke="white"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                  <path
+                    d="M2 17L12 22L22 17"
+                    stroke="white"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                  <path
+                    d="M2 12L12 17L22 12"
+                    stroke="white"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+              <h3 className="mb-0 fw-bold text-dark">LetsGo</h3>
+            </div>
+            <h1 className="fw-bold text-dark mb-2">Welcome back</h1>
+            <p className="text-muted">Please enter your details.</p>
           </div>
 
-          {/* Email Login Form */}
-          {loginMethod === 'email' && (
-            <form className="space-y-6" onSubmit={handleEmailLogin}>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                  Email address
-                </label>
+          <form onSubmit={handleEmailLogin}>
+            <div className="mb-3">
+              <label htmlFor="email" className="form-label text-dark fw-medium">
+                Email address
+              </label>
+              <input
+                type="email"
+                className="form-control form-control-lg"
+                id="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                style={{
+                  border: "1px solid #E5E7EB",
+                  borderRadius: "8px",
+                  padding: "12px 16px",
+                }}
+              />
+            </div>
+
+            <div className="mb-3">
+              <label
+                htmlFor="password"
+                className="form-label text-dark fw-medium"
+              >
+                Password
+              </label>
+              <div className="position-relative">
                 <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                  placeholder="Enter your email"
-                />
-              </div>
-      <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                  Password
-                </label>
-                <input
+                  type={showPassword ? "text" : "password"}
+                  className="form-control form-control-lg"
                   id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
+                  placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                  placeholder="Enter your password"
+                  required
+                  style={{
+                    border: "1px solid #E5E7EB",
+                    borderRadius: "8px",
+                    padding: "12px 16px",
+                    paddingRight: "50px",
+                  }}
                 />
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <input
-                    id="remember-me"
-                    name="remember-me"
-                    type="checkbox"
-                    className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
-                  />
-                  <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
-                    Remember me
-                  </label>
-                </div>
-
-                <div className="text-sm">
-                  <a href="#" className="font-medium text-indigo-600 hover:text-indigo-500">
-                    Forgot your password?
-        </a>
-      </div>
-              </div>
-
-              <div>
                 <button
-                  type="submit"
-                  className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+                  type="button"
+                  className="btn btn-link position-absolute end-0 top-50 translate-middle-y me-3 p-0"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{ border: "none", background: "none" }}
                 >
-                  Sign in
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                  </svg>
                 </button>
               </div>
-            </form>
-          )}
+            </div>
 
-          {/* Social Login Options */}
-          {loginMethod !== 'email' && (
-            <div className="space-y-4">
-              <div className="text-center">
-                <p className="text-sm text-gray-600 mb-4">
-                  Sign in with {loginMethod.charAt(0).toUpperCase() + loginMethod.slice(1)}
-                </p>
-              </div>
-              
-              <button
-                onClick={() => handleSocialLogin(loginMethod)}
-                className={`w-full flex justify-center items-center px-4 py-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium transition-colors ${
-                  loginMethod === 'google'
-                    ? 'bg-white text-gray-700 hover:bg-gray-50'
-                    : loginMethod === 'github'
-                    ? 'bg-gray-900 text-white hover:bg-gray-800'
-                    : 'bg-blue-600 text-white hover:bg-blue-700'
-                }`}
-              >
-                <svg
-                  className="w-5 h-5 mr-2"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
+            <div className="d-flex justify-content-between align-items-center mb-4">
+              <div className="form-check">
+                <input
+                  className="form-check-input"
+                  type="checkbox"
+                  id="remember"
+                  style={{ accentColor: "#8B5CF6" }}
+                />
+                <label
+                  className="form-check-label text-muted"
+                  htmlFor="remember"
                 >
-                  {loginMethod === 'google' && (
-                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                  )}
-                  {loginMethod === 'github' && (
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                  )}
-                  {loginMethod === 'microsoft' && (
-                    <path d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zM24 11.4H12.6V0H24v11.4z"/>
-                  )}
-                </svg>
-                Continue with {loginMethod.charAt(0).toUpperCase() + loginMethod.slice(1)}
-              </button>
-            </div>
-          )}
-
-          {/* Additional Options */}
-          <div className="mt-6">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
+                  Remember for 30 days
+                </label>
               </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Or</span>
-              </div>
-            </div>
-
-            <div className="mt-6 grid grid-cols-3 gap-3">
-              <button
-                onClick={() => handleSocialLogin('google')}
-                className="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 transition-colors"
+              <a
+                href="#"
+                className="text-decoration-none"
+                style={{ color: "#8B5CF6" }}
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                </svg>
-              </button>
-
-              <button
-                onClick={() => handleSocialLogin('github')}
-                className="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 transition-colors"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-              </button>
-
-              <button
-                onClick={() => handleSocialLogin('microsoft')}
-                className="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 transition-colors"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zM24 11.4H12.6V0H24v11.4z"/>
-                </svg>
-        </button>
-            </div>
-          </div>
-
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
-              Don't have an account?{' '}
-              <a href="#" className="font-medium text-indigo-600 hover:text-indigo-500">
-                Sign up here
+                Forgot password
               </a>
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-primary w-100 mb-3"
+              disabled={isLoading}
+              style={{
+                backgroundColor: "#8B5CF6",
+                borderColor: "#8B5CF6",
+                borderRadius: "8px",
+                padding: "12px",
+                fontSize: 16,
+                fontWeight: 500,
+              }}
+            >
+              {isLoading ? "Signing in..." : "Sign in"}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleGoogleLogin}
+              className="btn btn-outline-secondary w-100"
+              style={{
+                borderRadius: "8px",
+                padding: "12px",
+                fontSize: 16,
+                fontWeight: 500,
+                borderColor: "#E5E7EB",
+              }}
+            >
+              <svg className="me-2" width="20" height="20" viewBox="0 0 24 24">
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  fill="#4285F4"
+                />
+              </svg>
+              Sign in with Google
+            </button>
+          </form>
+
+          <div className="text-center mt-4">
+            <p className="text-muted mb-0">
+              Don't have an account?{" "}
+              <Link
+                to="/signup"
+                className="text-decoration-none"
+                style={{ color: "#8B5CF6" }}
+              >
+                Sign up
+              </Link>
             </p>
           </div>
         </div>
       </div>
+
+      <div
+        className="col-lg-6 col-md-12 d-none d-lg-flex align-items-center justify-content-center p-5"
+        style={{ backgroundColor: "#F3F4F6" }}
+      >
+        <div className="text-center">
+          <div
+            style={{
+              width: 220,
+              height: 160,
+              background: "#1F2937",
+              borderRadius: 12,
+              border: "3px solid #E5E7EB",
+            }}
+          />
+        </div>
+      </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<LoginPage />} />
+      <Route path="/signup" element={<SignUp />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
+  );
+}
