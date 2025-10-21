@@ -1,73 +1,125 @@
-# React + TypeScript + Vite
+# React Login App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive login page built with React, TypeScript, and Tailwind CSS. This application provides multiple login options including email/password authentication and social login integrations.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Modern UI Design**: Clean, professional login interface with gradient background
+- **Multiple Login Options**: 
+  - Email/Password authentication
+  - Google OAuth integration
+  - GitHub OAuth integration
+  - Microsoft OAuth integration
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+- **TypeScript Support**: Full type safety and IntelliSense support
+- **Tailwind CSS**: Utility-first CSS framework for rapid UI development
+- **Form Validation**: Built-in form validation and user feedback
+- **Accessibility**: WCAG compliant with proper ARIA labels and keyboard navigation
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 18** - Modern React with hooks and functional components
+- **TypeScript** - Type-safe JavaScript development
+- **Vite** - Fast build tool and development server
+- **Tailwind CSS** - Utility-first CSS framework
+- **PostCSS** - CSS processing and optimization
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (version 18 or higher)
+- npm or yarn package manager
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd react-login-app
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+```bash
+npm install
 ```
+
+3. Start the development server:
+```bash
+npm run dev
+```
+
+4. Open your browser and navigate to `http://localhost:5173`
+
+### Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint for code quality
+
+## Project Structure
+
+```
+src/
+├── App.tsx          # Main application component with login logic
+├── index.css        # Global styles with Tailwind directives
+├── main.tsx         # Application entry point
+└── assets/          # Static assets and images
+```
+
+## Login Options
+
+### Email/Password Login
+- Email validation
+- Password field with show/hide toggle
+- Remember me checkbox
+- Forgot password link
+
+### Social Login
+- Google OAuth integration
+- GitHub OAuth integration  
+- Microsoft OAuth integration
+- Customizable social login buttons
+
+## Customization
+
+### Styling
+The application uses Tailwind CSS for styling. You can customize the appearance by:
+
+1. Modifying Tailwind classes in components
+2. Extending the theme in `tailwind.config.js`
+3. Adding custom CSS in `src/index.css`
+
+### Adding New Login Providers
+To add additional social login providers:
+
+1. Add the provider to the `loginMethod` type in `App.tsx`
+2. Create a new tab button in the login method selector
+3. Add the provider's authentication logic in `handleSocialLogin`
+
+### Environment Variables
+Create a `.env` file for environment-specific configurations:
+
+```env
+VITE_API_URL=your_api_url
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+VITE_GITHUB_CLIENT_ID=your_github_client_id
+VITE_MICROSOFT_CLIENT_ID=your_microsoft_client_id
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Support
+
+If you have any questions or need help with the project, please open an issue on GitHub.
